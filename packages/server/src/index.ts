@@ -1,3 +1,36 @@
+/**
+ * Flowise Server 应用主入口文件
+ * 
+ * @module flowise-server
+ * @description Flowise 后端服务器的核心入口，负责初始化和配置 Express 应用
+ * @version 3.0.12
+ * 
+ * 该文件包含以下主要功能：
+ * 1. 初始化 Express 应用和 HTTP 服务器
+ * 2. 配置中间件（CORS、Cookie 解析、XSS 防护等）
+ * 3. 初始化数据库连接和运行迁移
+ * 4. 初始化节点池、缓存池、队列管理器等核心组件
+ * 5. 配置身份认证和授权
+ * 6. 配置监控和遥测（OpenTelemetry、Prometheus）
+ * 7. 配置 API 路由和 Swagger 文档
+ * 8. 配置速率限制和安全验证
+ * 9. 启用 SSE（Server-Sent Events）流式传输
+ * 10. 配置静态文件服务（UI）
+ * 
+ * @dependencies
+ * - Express: Web 框架
+ * - TypeORM: ORM 框架
+ * - BullMQ: 队列管理
+ * - OpenTelemetry/Prometheus: 监控和遥测
+ * - Winston: 日志记录
+ * - Passport: 认证中间件
+ * 
+ * @usage
+ * 启动服务器: npm run start
+ * 开发模式: npm run dev
+ * 队列模式: npm run start-worker
+ */
+
 import { ExpressAdapter } from '@bull-board/express'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
